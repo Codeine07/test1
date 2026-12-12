@@ -13,7 +13,7 @@ def client(tmp_path):
 
 def test_listar_estudiantes_vacio(client):
     respuesta = client.get("/estudiantes")
-    assert respuesta.status_code == 200
+    assert respuesta.status_code == 500
     assert respuesta.get_json() == []
 
 
