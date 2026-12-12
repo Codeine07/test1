@@ -1,0 +1,36 @@
+name: CI Pruebas y Docker
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias y ejecutar pruebas
+        working-directory: ejercicio3_api_estudiantes
+        run: |
+          pip install -r requirements.txt
+          pytest -v
+
+  construir-docker:
+    needs: pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker
+        working-directory: ejercicio3_api_estudiantes
+        run: docker build -t api-estudiantes:ci .
